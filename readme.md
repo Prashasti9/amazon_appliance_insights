@@ -24,15 +24,16 @@ We built a Spark RDD pipeline that runs on Databricks and GCP that cleans Amazon
 | Yash Tiwari | [yshtiwa](https://github.com/yshtiwa) | README and documentations, final checks |
 
 ## Problem Statement
-We will use Spark to understand customer satisfaction and product performance on Amazon, focusing on the "Appliances" category. We will join customer reviews with product information to identify patterns. We plan to use Spark for distributed computing, Databricks for development, and GCP for storage and processing. We will also tune Spark configurations to improve performance.
+Our goal is to understand customer satisfaction and product performance on Amazon, focusing on the "Appliances" category. To do this, we join customer reviews with product information to identify patterns. We used Spark for distributed computing, Databricks for development, and GCP for storage and processing. So far we have cleaned both datasets and joined them. For the next phase we will run the analysis and tune Spark configurations to improve performance.
 
 ## Analysis Goals
-Which appliance brands (the store field) have the highest customer satisfaction?
-Do more expensive appliances receive better ratings? (About half of the products have no price, so this uses only products with a price.)
-Which appliance products receive the most negative reviews?
-How has customer satisfaction changed over time for different appliance brands?
+- Which appliance brands (the store field) have the highest customer satisfaction?
+- Do more expensive appliances receive better ratings? (About half of the products have no price, so this uses only products with a price.)
+- Which appliance products receive the most negative reviews?
+- How has customer satisfaction changed over time for different appliance brands?
 
-Our plan is to use these Spark operations: map, flatMap, filter, distinct, sortBy, reduceByKey, aggregateByKey, groupByKey, mapValues, join, and leftOuterJoin. We will use Spark RDDs for data cleaning, joining, aggregation, and performance analysis, and save the processed data to GCS as JSONL text files.
+In this phase we have uses these Spark operations: map, flatMap, filter, distinct, sortBy, reduceByKey, aggregateByKey, groupByKey, mapValues, join, and leftOuterJoin. We also used Spark RDDs for data cleaning, joining, and save the processed data to GCP as JSONL text files.
+
 
 ## Data Sources
 
@@ -142,4 +143,4 @@ Run the notebooks in order: **01 → 02 → 03**.
 | 2 | `02_create_metadata_rdd.ipynb` | Loads the product metadata, runs checks for bad records (none found) and keeps the five fields needed for the join| `raw/meta_Appliances.jsonl` | `processed/meta_clean/` |
 | 3 | `03_join_write_appliance_rdds.ipynb` | Joins reviews and metadata to `parent_asin` and verifies the saved row count | `processed/reviews_clean/`, `processed/meta_clean/` | `processed/joined/` |
 
-Each notebook saves the output to our GCP bucket. 
+Each notebook saves the output to our GCP bucket using `saveAsTextFile()`.
