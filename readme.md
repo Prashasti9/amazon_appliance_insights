@@ -12,6 +12,7 @@ We built a Spark RDD pipeline that runs on Databricks and GCP that cleans Amazon
 - [Data Description](#data-description)
 - [Schema](#schema)
 - [Repo Structure](#repo-structure)
+- [Outputs](#outputs)
 
 ## Team Members
 
@@ -32,7 +33,9 @@ Our goal is to understand customer satisfaction and product performance on Amazo
 - Which appliance products receive the most negative reviews?
 - How has customer satisfaction changed over time for different appliance brands?
 
-In this phase we have uses these Spark operations: map, flatMap, filter, distinct, sortBy, reduceByKey, aggregateByKey, groupByKey, mapValues, join, and leftOuterJoin. We also used Spark RDDs for data cleaning, joining, and save the processed data to GCP as JSONL text files.
+In this phase we have uses these Spark operations: map, filter, distinct, reduceByKey and join. We also used Spark RDDs for data cleaning, joining, and save the processed data to GCP as JSONL text files.
+
+In the next phase we are going to use flatMap, sortBy, aggregateByKey, groupByKey and mapValues for the analysis, and tune Spark configurations to improve performance.
 
 
 ## Data Sources
@@ -144,3 +147,14 @@ Run the notebooks in order: **01 → 02 → 03**.
 | 3 | `03_join_write_appliance_rdds.ipynb` | Joins reviews and metadata to `parent_asin` and verifies the saved row count | `processed/reviews_clean/`, `processed/meta_clean/` | `processed/joined/` |
 
 Each notebook saves the output to our GCP bucket using `saveAsTextFile()`.
+
+## Outputs
+
+| Stage | Records |
+| --- | --- |
+| Raw reviews | 2,128,605 |
+| Cleaned reviews (duplicates removed) | 2,105,949 |
+| Cleaned products | 94,327 |
+| Joined records | 2,105,949 |
+
+The notebook outputs are not saved on GitHub, so these are the counts from our run on Cluster 3.
