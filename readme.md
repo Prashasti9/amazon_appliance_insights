@@ -43,7 +43,7 @@ Both datasets come from [Amazon Reviews 2023](https://amazon-reviews-2023.github
 | Customer reviews | `Appliances.jsonl` | 2,128,605 | 896 MB | [Hugging Face](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
 | Product metadata | `meta_Appliances.jsonl` | 94,327 | 272 MB | [Hugging Face](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
 
-Both datasets are downloadable files on Hugging Face, these are static data collected from 2005 to 2023. The raw files are not in this repo. They are stored in our bucket at `gs://amazon_appliance/raw/`.
+Both datasets are downloadable files on Hugging Face, these are static data collected from 2005 to 2023. The raw files are not added in the repository, they are directly stored in our GCP bucket at `gs://amazon_appliance/raw/`.
 
 ## Data Description
 
@@ -93,7 +93,7 @@ Both datasets are downloadable files on Hugging Face, these are static data coll
 | `rating_number` | long | Number of ratings |
 | `main_category` | string | Main category |
 | `categories` | array | Category hierarchy |
-| `features` | array | Bullet point features |
+| `features` | array | Bullet points of features |
 | `description` | array | Product description |
 | `details` | struct | Product details |
 | `subtitle` | string | Product subtitle |
