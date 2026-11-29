@@ -1,1 +1,3 @@
+# json, re and math are built into Python, and pyspark comes with Databricks.
+# plotly is used for charts in Task 3.
 plotly
