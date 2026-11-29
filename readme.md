@@ -32,7 +32,9 @@ Our goal is to understand customer satisfaction and product performance on Amazo
 - Which appliance products receive the most negative reviews?
 - How has customer satisfaction changed over time for different appliance brands?
 
-In this phase we have uses these Spark operations: map, flatMap, filter, distinct, sortBy, reduceByKey, aggregateByKey, groupByKey, mapValues, join, and leftOuterJoin. We also used Spark RDDs for data cleaning, joining, and save the processed data to GCP as JSONL text files.
+In this phase we have uses these Spark operations: map, filter, distinct, reduceByKey and join. We also used Spark RDDs for data cleaning, joining, and save the processed data to GCP as JSONL text files.
+
+In the next phase we are going to use flatMap, sortBy, aggregateByKey, groupByKey and mapValues for the analysis, and tune Spark configurations to improve performance.
 
 
 ## Data Sources
