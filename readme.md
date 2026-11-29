@@ -1,7 +1,8 @@
 # amazon_appliance_insights
 DSAI 694 - Distributed Computing · Group Project, Task 2
 
-A Spark RDD pipeline built on Databricks and Google Cloud Storage (GCP) that cleans Amazon "Appliances" reviews and joins them with their respective product metadata. 
+We built a Spark RDD pipeline that runs on Databricks and GCP that cleans Amazon appliances reviews and joins them with their respective product metadata. 
+
 
 ## Contents
 - [Team Members](#team-members)
@@ -17,10 +18,10 @@ A Spark RDD pipeline built on Databricks and Google Cloud Storage (GCP) that cle
 | Name | GitHub | Task 2 contribution |
 |---|---|---|
 | Anupama Rathod | [tanwar98anupama](https://github.com/tanwar98anupama) | GCP project, bucket and service account key |
-| Prashasti Srivastava | [Prashasti9](https://github.com/Prashasti9) | GitHub repo and branch protection, Databricks Git folder and secret scope, `requirements.txt`, join notebook (`03`) |
+| Prashasti Srivastava | [Prashasti9](https://github.com/Prashasti9) | GitHub repo, Databricks Git folder, `requirements.txt`, join notebook (`03`) |
 | Jagriti Bisen | [JagritisCode](https://github.com/JagritisCode) | Reviews RDD notebook (`01`) |
 | Aditya Verma | [a6itya](https://github.com/a6itya) | Metadata RDD notebook (`02`) |
-| Yash Tiwari | [yshtiwa](https://github.com/yshtiwa) | README |
+| Yash Tiwari | [yshtiwa](https://github.com/yshtiwa) | README and documentations, final checks |
 
 ## Problem Statement
 We will use Spark to understand customer satisfaction and product performance on Amazon, focusing on the "Appliances" category. We will join customer reviews with product information to identify patterns. We plan to use Spark for distributed computing, Databricks for development, and GCP for storage and processing. We will also tune Spark configurations to improve performance.
@@ -42,13 +43,13 @@ Both datasets come from [Amazon Reviews 2023](https://amazon-reviews-2023.github
 | Customer reviews | `Appliances.jsonl` | 2,128,605 | 896 MB | [Hugging Face](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
 | Product metadata | `meta_Appliances.jsonl` | 94,327 | 272 MB | [Hugging Face](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) |
 
-The data is public and static (collected from 2005 to 2023), so there is no scraping, API or refresh schedule. The raw files are not in this repo. They are stored in our bucket at `gs://amazon_appliance/raw/`.
+Both datasets are downloadable files on Hugging Face, these are static data collected from 2005 to 2023. The raw files are not in this repo. They are stored in our bucket at `gs://amazon_appliance/raw/`.
 
 ## Data Description
 
-**Customer reviews:** One line per review: It includes a star rating from 1 to 5, title and text of the review, the product IDs (`asin`, `parent_asin`), timestamp (Unix milliseconds), the number of helpful votes and wheteher the purchase was verified. 
+**Customer reviews:** Every line item is a unique review which includes a star rating from 1 to 5, title and text of the review, the product IDs (`asin`, `parent_asin`), timestamp (Unix milliseconds), the number of helpful votes and wheteher the purchase was verified. 
 
-**Product metadata:** One line per product: It includes the product title, store (which we use as the brand), price, average rating, number of ratings, features, description, categories and other details.
+**Product metadata:** Every line item is a unique product which includes the product title, store (which we use as the brand), price, average rating, number of ratings, features, description, categories and other details.
 
 **Join Key:** The datasets join on `parent_asin` (10 char string), The relationship is 1:many, because one product can have many reviews. We use an inner join.
 
@@ -128,7 +129,6 @@ amazon_appliance_insights/
 ├── 01_create_reviews_rdd.ipynb
 ├── 02_create_metadata_rdd.ipynb
 ├── 03_join_write_appliance_rdds.ipynb
-├── show_data.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
