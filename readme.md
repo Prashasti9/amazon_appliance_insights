@@ -170,13 +170,13 @@ Since the notebook outputs are not saved on GitHub, these are the counts from ou
 
 All Task 3 notebooks uses RDDs only and read `gs://amazon_appliance/processed/joined/` from our GCP bucket.
 
-| Order | Notebook | Question | Efficiency change | Owner |
-| --- | --- | --- | --- | --- |
-| 4 | `04_eda_brand_satisfaction.ipynb` | Which brands have the highest customer satisfaction? | reduceByKey instead of groupByKey | Yash Tiwari |
-| 5 | `05_eda_price_vs_rating.ipynb` | Do more expensive appliances receive better ratings? | Filter out missing prices and keep only (price band, rating) before the shuffle | Aditya Verma |
-| 6 | `06_eda_negative_reviews.ipynb` | Which products have the highest percentage of negative reviews? | cache() for an RDD used more than once | Anupama Rathod |
-| 7 | `07_viz_brand_trends_over_time.ipynb` | How did ratings change over time for the top five brands? | Broadcast variable instead of a regular join | Jagriti Bisen |
-| 8 | `08_eda_complaint_terms.ipynb` | Which words appear most in negative reviews? | coalesce() instead of repartition() | Prashasti Srivastava |
+| Order | Notebook | Question | Efficiency change | Result (Cluster 3) | Owner |
+| --- | --- | --- | --- | --- | --- |
+| 4 | `04_eda_brand_satisfaction.ipynb` | Which brands have the highest customer satisfaction? | reduceByKey instead of groupByKey | 4.7 s to 3.9 s | Yash Tiwari |
+| 5 | `05_eda_price_vs_rating.ipynb` | Do more expensive appliances receive better ratings? | Filter out missing prices and keep only (price band, rating) before the shuffle | 51.9 s to 13.5 s | Aditya Verma |
+| 6 | `06_eda_negative_reviews.ipynb` | Which products have the highest percentage of negative reviews? | cache() for an RDD used more than once | 25.48 s to 1.49 s | Anupama Rathod |
+| 7 | `07_viz_brand_trends_over_time.ipynb` | How did ratings change over time for the top five brands? | Broadcast variable instead of a regular join | 15.17 s to 10.38 s | Jagriti Bisen |
+| 8 | `08_eda_complaint_terms.ipynb` | Which words appear most in negative reviews? | coalesce() instead of repartition() | 20.9 s to 13.0 s | Prashasti Srivastava |
 
 Each notebook has a markdown cell at the top with the goal, the input path and the cluster settings, and a markdown cell that explains its efficiency change and its result. The notebook outputs are not saved on GitHub, and the results are in our report.
 
@@ -192,3 +192,4 @@ Each notebook has a markdown cell at the top with the goal, the input path and t
 | Spark configuration changes | None |
 | Autoscaling | Off |
 | Libraries | `requirements.txt` from this Git folder, installed as a cluster library (`plotly`) |
+
